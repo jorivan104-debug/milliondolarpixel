@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Million Dollar Pixel - ¡Sé dueño de un pedazo de internet!</title>
+  <meta name="description" content="1,000,000 píxeles - $1 por píxel - ¡Compra tu espacio y sé parte de la historia de internet!">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-content">
+      <h1 class="site-title">The Million Dollar Pixel</h1>
+      <p class="site-tagline">1,000,000 píxeles &mdash; $1 por píxel &mdash; ¡Sé dueño de un pedazo de internet!</p>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link active">Inicio</a>
+        <a href="buy.html" class="nav-link">Comprar Píxeles</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#pixel-list" class="nav-link">Lista de Píxeles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-value" id="pixels-sold">0</span>
+      <span class="stat-label">Píxeles vendidos</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="pixels-available">1,000,000</span>
+      <span class="stat-label">Píxeles disponibles</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="total-revenue">$0</span>
+      <span class="stat-label">Recaudado</span>
+    </div>
+  </div>
+
+  <!-- Grid Container -->
+  <main class="grid-wrapper">
+    <div class="grid-container" id="pixel-grid">
+      <!-- El grid se genera dinámicamente por grid.js -->
+    </div>
+  </main>
+
+  <!-- Tooltip flotante -->
+  <div class="pixel-tooltip" id="pixel-tooltip"></div>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <h2>Preguntas Frecuentes (FAQ)</h2>
+    <div class="faq-item">
+      <h3>¿Qué es esto?</h3>
+      <p>The Million Dollar Pixel es una página web con exactamente 1,000,000 de píxeles disponibles para la venta, a $1 por píxel. Los píxeles se venden en bloques de mínimo 10x10 (100 píxeles = $100). Si se venden todos los píxeles, la página generará $1,000,000.</p>
+    </div>
+    <div class="faq-item">
+      <h3>¿Para qué sirven los píxeles?</h3>
+      <p>Cuando compras un bloque de píxeles, puedes colocar una imagen que será visible para todos los visitantes. Tu imagen enlazará a la URL que elijas. Es publicidad permanente en internet.</p>
+    </div>
+    <div class="faq-item">
+      <h3>¿Cuál es el tamaño mínimo de compra?</h3>
+      <p>El bloque mínimo es de 10x10 píxeles (100 píxeles = $100). Puedes comprar bloques más grandes en múltiplos de 10.</p>
+    </div>
+    <div class="faq-item">
+      <h3>¿Cuánto dura mi anuncio?</h3>
+      <p>¡Para siempre! Los píxeles son permanentes. Tu imagen y enlace se mantendrán en la página de forma indefinida.</p>
+    </div>
+    <div class="faq-item">
+      <h3>¿Puedo elegir la posición de mis píxeles?</h3>
+      <p>Sí. Al comprar, puedes seleccionar la posición exacta donde quieres colocar tu bloque, siempre que el espacio esté disponible.</p>
+    </div>
+  </section>
+
+  <!-- Pixel List Section -->
+  <section class="pixel-list-section" id="pixel-list">
+    <h2>Lista de Píxeles Vendidos</h2>
+    <div class="pixel-list-container" id="pixel-list-container">
+      <!-- Se genera dinámicamente por grid.js -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>The Million Dollar Pixel &copy; 2026. Todos los derechos reservados.</p>
+    <p class="disclaimer">No somos responsables del contenido de los sitios externos. Las imágenes son propiedad de sus respectivos dueños.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/grid.js"></script>
+</body>
+</html>

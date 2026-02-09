@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar Píxeles - Million Dollar Pixel</title>
+  <meta name="description" content="Compra tu bloque de píxeles y anúnciate en The Million Dollar Pixel. $1 por píxel, mínimo 10x10.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-content">
+      <h1 class="site-title">The Million Dollar Pixel</h1>
+      <p class="site-tagline">1,000,000 píxeles &mdash; $1 por píxel &mdash; ¡Sé dueño de un pedazo de internet!</p>
+      <nav class="site-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="buy.html" class="nav-link active">Comprar Píxeles</a>
+        <a href="index.html#faq" class="nav-link">FAQ</a>
+        <a href="index.html#pixel-list" class="nav-link">Lista de Píxeles</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Buy Section -->
+  <main class="buy-page">
+    <h2>Comprar Píxeles</h2>
+
+    <!-- Información -->
+    <div class="buy-info">
+      <h3>¿Cómo funciona?</h3>
+      <ul>
+        <li>Elige la posición y tamaño de tu bloque de píxeles en la cuadrícula de 1000x1000.</li>
+        <li>El tamaño mínimo es de 10x10 píxeles (100 píxeles = $100).</li>
+        <li>Sube tu imagen o proporciona una URL. Tu bloque enlazará a la dirección que indiques.</li>
+        <li>Tu anuncio será visible de forma permanente para todos los visitantes.</li>
+        <li>Cada píxel cuesta $1 USD. El pago es único, sin renovaciones.</li>
+      </ul>
+    </div>
+
+    <!-- Formulario -->
+    <form class="buy-form" id="buy-form" onsubmit="return false;">
+      <div class="form-group">
+        <label for="advertiser-name">Nombre del anunciante *</label>
+        <input type="text" id="advertiser-name" name="advertiserName" placeholder="Tu nombre o empresa" required>
+      </div>
+
+      <div class="form-group">
+        <label for="advertiser-title">Título del bloque *</label>
+        <input type="text" id="advertiser-title" name="title" placeholder="Título que aparecerá en el tooltip" required>
+      </div>
+
+      <div class="form-group">
+        <label for="target-url">URL de destino *</label>
+        <input type="url" id="target-url" name="url" placeholder="https://tu-sitio-web.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="image-url">URL de la imagen</label>
+        <input type="url" id="image-url" name="imageUrl" placeholder="https://ejemplo.com/tu-logo.png">
+        <p class="form-help">URL directa a una imagen (PNG, JPG, GIF). Recomendamos un tamaño proporcional al bloque.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="block-color">Color de fondo</label>
+        <input type="color" id="block-color" name="color" value="#e94560">
+        <p class="form-help">Se usa como fondo si no proporcionas imagen, o como fondo detrás de la imagen.</p>
+      </div>
+
+      <h3 style="color: #64b5f6; margin: 1.5rem 0 1rem;">Posición y tamaño</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="pos-x">Posición X (columna) *</label>
+          <input type="number" id="pos-x" name="x" min="0" max="990" step="10" value="0" required>
+          <p class="form-help">De 0 a 990, en múltiplos de 10</p>
+        </div>
+        <div class="form-group">
+          <label for="pos-y">Posición Y (fila) *</label>
+          <input type="number" id="pos-y" name="y" min="0" max="990" step="10" value="0" required>
+          <p class="form-help">De 0 a 990, en múltiplos de 10</p>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="block-width">Ancho (píxeles) *</label>
+          <input type="number" id="block-width" name="width" min="10" max="1000" step="10" value="100" required>
+          <p class="form-help">Mínimo 10, en múltiplos de 10</p>
+        </div>
+        <div class="form-group">
+          <label for="block-height">Alto (píxeles) *</label>
+          <input type="number" id="block-height" name="height" min="10" max="1000" step="10" value="100" required>
+          <p class="form-help">Mínimo 10, en múltiplos de 10</p>
+        </div>
+      </div>
+
+      <!-- Preview de precio -->
+      <div class="price-preview">
+        <div class="price-label">Total a pagar</div>
+        <div class="price-value" id="price-display">$10,000</div>
+        <div class="price-label" id="pixels-count">100 x 100 = 10,000 píxeles</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email de contacto *</label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+        <p class="form-help">Te contactaremos para confirmar el pago y activar tu bloque.</p>
+      </div>
+
+      <button type="submit" class="btn-submit" id="btn-buy">Solicitar Compra</button>
+    </form>
+  </main>
+
+  <!-- Modal de confirmación -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-content">
+      <h3>¡Solicitud Enviada!</h3>
+      <p>Hemos recibido tu solicitud de compra. Te contactaremos pronto al email proporcionado para confirmar el pago y activar tu bloque de píxeles.</p>
+      <p><strong>Resumen:</strong></p>
+      <p id="modal-summary"></p>
+      <button class="btn-close" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>The Million Dollar Pixel &copy; 2026. Todos los derechos reservados.</p>
+    <p class="disclaimer">No somos responsables del contenido de los sitios externos. Las imágenes son propiedad de sus respectivos dueños.</p>
+  </footer>
+
+  <script>
+    // Actualización de precio en tiempo real
+    const widthInput = document.getElementById('block-width');
+    const heightInput = document.getElementById('block-height');
+    const priceDisplay = document.getElementById('price-display');
+    const pixelsCount = document.getElementById('pixels-count');
+
+    function updatePrice() {
+      const w = parseInt(widthInput.value) || 10;
+      const h = parseInt(heightInput.value) || 10;
+      const total = w * h;
+      priceDisplay.textContent = '$' + total.toLocaleString('es-ES');
+      pixelsCount.textContent = `${w} x ${h} = ${total.toLocaleString('es-ES')} píxeles`;
+    }
+
+    widthInput.addEventListener('input', updatePrice);
+    heightInput.addEventListener('input', updatePrice);
+    updatePrice();
+
+    // Envío del formulario
+    document.getElementById('buy-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const formData = {
+        name: document.getElementById('advertiser-name').value,
+        title: document.getElementById('advertiser-title').value,
+        url: document.getElementById('target-url').value,
+        imageUrl: document.getElementById('image-url').value,
+        color: document.getElementById('block-color').value,
+        x: parseInt(document.getElementById('pos-x').value),
+        y: parseInt(document.getElementById('pos-y').value),
+        width: parseInt(document.getElementById('block-width').value),
+        height: parseInt(document.getElementById('block-height').value),
+        email: document.getElementById('email').value
+      };
+
+      // Validaciones
+      if (formData.x + formData.width > 1000) {
+        alert('El bloque se sale de la cuadrícula horizontalmente. Ajusta la posición X o el ancho.');
+        return;
+      }
+      if (formData.y + formData.height > 1000) {
+        alert('El bloque se sale de la cuadrícula verticalmente. Ajusta la posición Y o el alto.');
+        return;
+      }
+
+      // Mostrar modal de confirmación
+      const total = formData.width * formData.height;
+      document.getElementById('modal-summary').innerHTML = `
+        <strong>${formData.title}</strong><br>
+        Posición: (${formData.x}, ${formData.y})<br>
+        Tamaño: ${formData.width}x${formData.height} píxeles<br>
+        Total: $${total.toLocaleString('es-ES')} USD
+      `;
+      document.getElementById('confirm-modal').classList.add('active');
+
+      console.log('Solicitud de compra:', formData);
+    });
+
+    // Botón del formulario
+    document.getElementById('btn-buy').addEventListener('click', function () {
+      document.getElementById('buy-form').dispatchEvent(new Event('submit'));
+    });
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.remove('active');
+    }
+
+    // Cerrar modal al clicar fuera
+    document.getElementById('confirm-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
