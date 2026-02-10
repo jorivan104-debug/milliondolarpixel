@@ -1,0 +1,31 @@
+.card {
+  background-color: var(--color-black-alternative);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  border: var(--border-width-thin) solid transparent;
+  transition: all var(--transition-base);
+}
+
+.card--metallic {
+  border-color: var(--color-metallic-primary);
+  border-image: var(--gradient-metallic-subtle) 1;
+  background: linear-gradient(
+    var(--color-black-alternative),
+    var(--color-black-alternative)
+  ) padding-box,
+  var(--gradient-metallic-subtle) border-box;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-metallic-alternative);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card--elevated {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+.card--elevated:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}

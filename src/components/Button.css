@@ -1,0 +1,78 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  border: var(--border-width-thin) solid transparent;
+  white-space: nowrap;
+}
+
+/* Variantes */
+.btn--primary {
+  background-color: var(--color-blue-primary);
+  color: var(--color-black-primary);
+  border-color: var(--color-blue-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-blue-alternative);
+  border-color: var(--color-blue-alternative);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(43, 92, 255, 0.3);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(43, 92, 255, 0.2);
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: var(--color-metallic-primary);
+  border-color: var(--color-metallic-primary);
+}
+
+.btn--secondary:hover {
+  background-color: rgba(199, 204, 209, 0.1);
+  border-color: var(--color-metallic-alternative);
+  color: var(--color-metallic-alternative);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-blue-primary);
+  border-color: var(--color-blue-primary);
+}
+
+.btn--outline:hover {
+  background-color: rgba(43, 92, 255, 0.1);
+  border-color: var(--color-blue-alternative);
+  color: var(--color-blue-alternative);
+}
+
+/* Tamaños */
+.btn--sm {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn--md {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-base);
+}
+
+.btn--lg {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  font-size: var(--font-size-lg);
+}
+
+/* Estados */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

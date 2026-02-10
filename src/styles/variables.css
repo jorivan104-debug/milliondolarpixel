@@ -1,0 +1,78 @@
+:root {
+  /* Colores Base - Negro/Grafito */
+  --color-black-primary: #0E1116;
+  --color-black-alternative: #141821;
+  
+  /* Colores Estructurales - Plateado/Metálico */
+  --color-metallic-primary: #C7CCD1;
+  --color-metallic-alternative: #BFC5CC;
+  
+  /* Color de Acción - Azul Tecnológico */
+  --color-blue-primary: #2B5CFF;
+  --color-blue-alternative: #1F3C88;
+  
+  /* Color Acento - Velocidad */
+  --color-accent-cyan: #00E5FF;
+  --color-accent-green: #2AFF8C;
+  
+  /* Gradientes Metálicos */
+  --gradient-metallic: linear-gradient(135deg, var(--color-metallic-primary) 0%, var(--color-metallic-alternative) 100%);
+  --gradient-metallic-subtle: linear-gradient(135deg, rgba(199, 204, 209, 0.1) 0%, rgba(191, 197, 204, 0.1) 100%);
+  
+  /* Tipografía */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  
+  /* Tamaños de fuente */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+  
+  /* Espaciado */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-4xl: 6rem;     /* 96px */
+  --spacing-5xl: 8rem;     /* 128px */
+  
+  /* Bordes */
+  --border-radius-sm: 0.25rem;   /* 4px */
+  --border-radius-md: 0.5rem;    /* 8px */
+  --border-radius-lg: 1rem;      /* 16px */
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  
+  /* Transiciones */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+  
+  /* Breakpoints (para uso en JS si es necesario) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* Z-index */
+  --z-index-base: 1;
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal: 400;
+  --z-index-popover: 500;
+  --z-index-tooltip: 600;
+}

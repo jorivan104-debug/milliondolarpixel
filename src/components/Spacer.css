@@ -1,0 +1,40 @@
+.spacer {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.spacer--xs {
+  height: var(--spacing-xs);
+}
+
+.spacer--sm {
+  height: var(--spacing-sm);
+}
+
+.spacer--md {
+  height: var(--spacing-md);
+}
+
+.spacer--lg {
+  height: var(--spacing-lg);
+}
+
+.spacer--xl {
+  height: var(--spacing-xl);
+}
+
+.spacer--2xl {
+  height: var(--spacing-2xl);
+}
+
+.spacer--3xl {
+  height: var(--spacing-3xl);
+}
+
+.spacer--4xl {
+  height: var(--spacing-4xl);
+}
+
+.spacer--5xl {
+  height: var(--spacing-5xl);
+}
