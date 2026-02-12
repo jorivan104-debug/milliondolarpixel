@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Comprar Píxeles - Million Dollar Pixel</title>
   <meta name="description" content="Compra tu bloque de píxeles y anúnciate en The Million Dollar Pixel. $1 por píxel, mínimo 10x10.">
+  <!-- Base href para que funcione en GitHub Pages (subruta /Milliondolarpixel/) y en local -->
+  <script>
+    (function() {
+      var path = location.pathname;
+      if (!path.endsWith('/')) path = path.replace(/\/[^/]*$/, '/');
+      document.write('<base href="' + location.origin + path + '">');
+    })();
+  </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>

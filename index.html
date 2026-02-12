@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Million Dollar Pixel - ¡Sé dueño de un pedazo de internet!</title>
   <meta name="description" content="1,000,000 píxeles - $1 por píxel - ¡Compra tu espacio y sé parte de la historia de internet!">
-  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function() {
+      var p = location.pathname.replace(/\/$/, '');
+      var base = p === '' ? '/' : (p.indexOf('/', 1) === -1 ? p + '/' : p.substring(0, p.lastIndexOf('/') + 1));
+      var root = location.origin + base;
+      document.write('<link rel="stylesheet" href="' + root + 'css/styles.css">');
+    })();
+  </script>
 </head>
 <body>
   <!-- Header -->
@@ -14,8 +21,8 @@
       <h1 class="site-title">The Million Dollar Pixel</h1>
       <p class="site-tagline">1,000,000 píxeles &mdash; $1 por píxel &mdash; ¡Sé dueño de un pedazo de internet!</p>
       <nav class="site-nav">
-        <a href="index.html" class="nav-link active">Inicio</a>
-        <a href="buy.html" class="nav-link">Comprar Píxeles</a>
+        <a href="./" class="nav-link active">Inicio</a>
+        <a href="./buy.html" class="nav-link">Comprar Píxeles</a>
         <a href="#faq" class="nav-link">FAQ</a>
         <a href="#pixel-list" class="nav-link">Lista de Píxeles</a>
       </nav>
@@ -87,7 +94,14 @@
     <p class="disclaimer">No somos responsables del contenido de los sitios externos. Las imágenes son propiedad de sus respectivos dueños.</p>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/grid.js"></script>
+  <script>
+    (function() {
+      var p = location.pathname.replace(/\/$/, '');
+      var base = p === '' ? '/' : (p.indexOf('/', 1) === -1 ? p + '/' : p.substring(0, p.lastIndexOf('/') + 1));
+      var root = location.origin + base;
+      var d = document, s1 = d.createElement('script'); s1.src = root + 'js/data.js'; d.body.appendChild(s1);
+      s1.onload = function() { var s2 = d.createElement('script'); s2.src = root + 'js/grid.js'; d.body.appendChild(s2); };
+    })();
+  </script>
 </body>
 </html>
