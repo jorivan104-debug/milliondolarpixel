@@ -16,7 +16,7 @@ function Contact() {
 
     const form = e.target
     const formData = new FormData(form)
-    formData.append('_subject', `Contacto AppSprint: ${formData.get('subject') || 'Nuevo mensaje'}`)
+    formData.append('_subject', `Contacto AppSprint: ${formData.get('development') || 'Nuevo proyecto'}`)
     formData.append('_captcha', 'false')
     formData.append('_template', 'table')
 
@@ -52,7 +52,7 @@ function Contact() {
             </Typography>
             <Spacer size="md" />
             <Typography as="p" variant="body-lg" className="contact__subtitle">
-              Cuéntanos tu idea. Sin compromiso. Respondemos en menos de 24 horas.
+              Cuéntanos tu idea. Sin compromiso. Respondemos en menos de 24 horas. Coordinaremos una videollamada contigo y nos pondremos a trabajar.
             </Typography>
           </div>
           <Spacer size="3xl" />
@@ -60,7 +60,7 @@ function Contact() {
             <div className="contact__row">
               <div className="contact__field">
                 <label htmlFor="name" className="contact__label">
-                  <Typography variant="small" weight="medium">Nombre</Typography>
+                  <Typography variant="small" weight="medium">Dinos tu nombre</Typography>
                 </label>
                 <input
                   id="name"
@@ -74,7 +74,7 @@ function Contact() {
               </div>
               <div className="contact__field">
                 <label htmlFor="email" className="contact__label">
-                  <Typography variant="small" weight="medium">Correo electrónico</Typography>
+                  <Typography variant="small" weight="medium">Correo electrónico de contacto</Typography>
                 </label>
                 <input
                   id="email"
@@ -89,15 +89,29 @@ function Contact() {
             </div>
             <Spacer size="lg" />
             <div className="contact__field">
-              <label htmlFor="subject" className="contact__label">
-                <Typography variant="small" weight="medium">Asunto</Typography>
+              <label htmlFor="phone" className="contact__label">
+                <Typography variant="small" weight="medium">Número de celular</Typography>
               </label>
               <input
-                id="subject"
-                name="subject"
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="+57 300 123 4567"
+                className="contact__input"
+                disabled={status === 'loading'}
+              />
+            </div>
+            <Spacer size="lg" />
+            <div className="contact__field">
+              <label htmlFor="development" className="contact__label">
+                <Typography variant="small" weight="medium">¿Qué desea que desarrollemos para ti?</Typography>
+              </label>
+              <input
+                id="development"
+                name="development"
                 type="text"
                 required
-                placeholder="¿En qué podemos ayudarte?"
+                placeholder="Ej: App móvil, página web, integración de sistemas..."
                 className="contact__input"
                 disabled={status === 'loading'}
               />
@@ -105,14 +119,14 @@ function Contact() {
             <Spacer size="lg" />
             <div className="contact__field">
               <label htmlFor="message" className="contact__label">
-                <Typography variant="small" weight="medium">Mensaje</Typography>
+                <Typography variant="small" weight="medium">Háblanos un poco más sobre el producto que deseas hacer</Typography>
               </label>
               <textarea
                 id="message"
                 name="message"
                 required
                 rows={5}
-                placeholder="Describe tu proyecto o idea..."
+                placeholder="Describe tu idea, objetivos, funcionalidades que imaginas..."
                 className="contact__input contact__textarea"
                 disabled={status === 'loading'}
               />
@@ -140,7 +154,14 @@ function Contact() {
               disabled={status === 'loading'}
               className="contact__submit"
             >
-              {status === 'loading' ? 'Enviando...' : 'Enviar mensaje'}
+              {status === 'loading' ? (
+                <>
+                  <span className="contact__spinner" aria-hidden="true" />
+                  Enviando...
+                </>
+              ) : (
+                'Enviar mensaje'
+              )}
             </Button>
           </form>
         </div>

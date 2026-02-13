@@ -1,0 +1,107 @@
+.comparativa {
+  padding: var(--spacing-5xl) 0;
+  position: relative;
+}
+
+.comparativa__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.comparativa__title {
+  background: var(--gradient-metallic);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--color-metallic-primary);
+}
+
+.comparativa__subtitle {
+  color: var(--color-metallic-primary);
+  opacity: 0.85;
+}
+
+.comparativa__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.comparativa__column {
+  padding: var(--spacing-2xl);
+  border-radius: var(--border-radius-lg);
+  transition: transform var(--transition-base);
+}
+
+.comparativa__column:hover {
+  transform: translateY(-4px);
+}
+
+.comparativa__column--sin {
+  background: rgba(255, 80, 80, 0.05);
+  border: 1px solid rgba(255, 80, 80, 0.2);
+}
+
+.comparativa__column--con {
+  background: rgba(43, 92, 255, 0.08);
+  border: 1px solid rgba(43, 92, 255, 0.25);
+}
+
+.comparativa__column-title {
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.comparativa__column--sin .comparativa__column-title {
+  color: rgba(255, 120, 120, 0.9);
+}
+
+.comparativa__column--con .comparativa__column-title {
+  color: var(--color-blue-primary);
+}
+
+.comparativa__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.comparativa__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  color: var(--color-metallic-primary);
+  opacity: 0.9;
+}
+
+.comparativa__bullet {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.comparativa__column--sin .comparativa__bullet {
+  color: rgba(255, 120, 120, 0.8);
+}
+
+.comparativa__column--con .comparativa__bullet {
+  color: var(--color-blue-primary);
+}
+
+@media (max-width: 768px) {
+  .comparativa {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .comparativa__grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .comparativa__header {
+    text-align: left;
+  }
+}

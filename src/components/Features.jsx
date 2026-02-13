@@ -4,53 +4,43 @@ import Typography from './Typography'
 import Spacer from './Spacer'
 import Icon from './Icon'
 
-// Helper para obtener rutas de iconos
-function getIconPath(filename) {
-  try {
-    return new URL(`../assets/icons/${filename}`, import.meta.url).href
-  } catch {
-    // Si falla, retornar null para usar el fallback
-    return null
-  }
-}
-
 function Features() {
   const features = [
     {
       title: 'IA aplicada al proceso',
       description: 'Inteligencia artificial integrada en cada etapa, no como adorno sino como herramienta fundamental para acelerar el desarrollo.',
       icon: '🧠',
-      iconPath: getIconPath('ia.svg') // Ajusta el nombre del archivo según tus iconos
+      iconPath: '/multimedia/Brain.png'
     },
     {
       title: 'Metodologías claras',
       description: 'Procesos definidos y transparentes. Sabemos exactamente qué hacer en cada fase del proyecto.',
       icon: '⚙️',
-      iconPath: getIconPath('metodologia.svg')
+      iconPath: '/multimedia/gear.png'
     },
     {
-      title: 'Resultados en semanas',
-      description: 'No prometemos meses de espera. Entregamos aplicaciones funcionales en semanas, no meses.',
+      title: 'Resultados en días',
+      description: 'No prometemos meses de espera. Entregamos soluciones funcionales en días, no meses.',
       icon: '⚡',
-      iconPath: getIconPath('velocidad.svg')
+      iconPath: '/multimedia/ray.png'
     },
     {
       title: 'Lenguaje técnico entendible',
       description: 'Comunicamos conceptos complejos de forma clara. Tecnología accesible para decisiones de negocio.',
       icon: '💬',
-      iconPath: getIconPath('comunicacion.svg')
+      iconPath: '/multimedia/textcloud.png'
     },
     {
       title: 'Tecnología confiable',
       description: 'Usamos herramientas probadas y estables. No experimentamos con tu proyecto.',
       icon: '🛡️',
-      iconPath: getIconPath('confianza.svg')
+      iconPath: '/multimedia/shield.png'
     },
     {
       title: 'Velocidad sin perder calidad',
       description: 'Rapidez en la ejecución sin comprometer la excelencia técnica ni la robustez de la solución.',
       icon: '🎯',
-      iconPath: getIconPath('calidad.svg')
+      iconPath: '/multimedia/point.png'
     }
   ]
 

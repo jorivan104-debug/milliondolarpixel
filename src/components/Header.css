@@ -15,7 +15,14 @@
 }
 
 .header__logo {
-  color: var(--color-metallic-primary);
+  display: flex;
+  align-items: center;
+}
+
+.header__logo-img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
 }
 
 .header__menu {
@@ -49,6 +56,14 @@
   width: 100%;
 }
 
+.header__link--active {
+  color: var(--color-blue-primary);
+}
+
+.header__link--active::after {
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .header {
     padding: var(--spacing-md) 0;
@@ -62,7 +77,7 @@
     display: none;
   }
   
-  .header__logo span {
-    font-size: var(--font-size-lg);
+  .header__logo-img {
+    height: 32px;
   }
 }

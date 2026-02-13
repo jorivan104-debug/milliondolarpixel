@@ -7,7 +7,7 @@
 
 .footer__content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: var(--spacing-4xl);
   margin-bottom: var(--spacing-3xl);
 }
@@ -68,6 +68,59 @@
   width: 100%;
 }
 
+/* Bloque de contacto */
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.footer__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.footer__contact-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Botón WhatsApp */
+.footer__whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: #25d366;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  width: fit-content;
+}
+
+.footer__whatsapp-btn:hover {
+  background-color: #1ebe57;
+  transform: translateY(-2px);
+}
+
+.footer__whatsapp-btn:active {
+  transform: translateY(0);
+}
+
+.footer__whatsapp-btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .footer__bottom {
   padding-top: var(--spacing-xl);
   border-top: var(--border-width-thin) solid rgba(199, 204, 209, 0.1);
@@ -78,6 +131,7 @@
 
 @media (max-width: 1024px) {
   .footer__content {
+    grid-template-columns: 1fr 1fr;
     gap: var(--spacing-2xl);
   }
   

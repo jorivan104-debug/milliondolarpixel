@@ -1,0 +1,116 @@
+.process {
+  padding: var(--spacing-5xl) 0;
+  position: relative;
+}
+
+.process__header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.process__title {
+  background: var(--gradient-metallic);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: var(--color-metallic-primary);
+}
+
+.process__subtitle {
+  color: var(--color-metallic-primary);
+  opacity: 0.8;
+}
+
+.process__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.process__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xl);
+  position: relative;
+  padding-bottom: var(--spacing-3xl);
+}
+
+.process__step:last-child {
+  padding-bottom: 0;
+}
+
+.process__number {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-black-alternative);
+  border: var(--border-width-thin) solid rgba(199, 204, 209, 0.2);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-metallic-primary);
+}
+
+.process__content {
+  flex: 1;
+}
+
+.process__step-title {
+  color: var(--color-metallic-primary);
+}
+
+.process__step-description {
+  color: var(--color-metallic-primary);
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+.process__connector {
+  position: absolute;
+  left: 27px;
+  top: 70px;
+  bottom: var(--spacing-xl);
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(199, 204, 209, 0.3),
+    rgba(199, 204, 209, 0.1)
+  );
+}
+
+@media (max-width: 768px) {
+  .process {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .process__header {
+    text-align: left;
+  }
+
+  .process__step {
+    gap: var(--spacing-lg);
+    padding-bottom: var(--spacing-2xl);
+  }
+
+  .process__number {
+    width: 48px;
+    height: 48px;
+    font-size: var(--font-size-base);
+  }
+
+  .process__connector {
+    left: 23px;
+    top: 60px;
+  }
+}
+

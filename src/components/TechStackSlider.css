@@ -1,0 +1,33 @@
+.tech-slider {
+  padding: var(--spacing-2xl) 0;
+  overflow: hidden;
+  background: rgba(20, 24, 33, 0.5);
+}
+
+.tech-slider__track {
+  display: flex;
+  gap: var(--spacing-3xl);
+  animation: tech-slide 30s linear infinite;
+}
+
+.tech-slider__item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--color-metallic-primary);
+  opacity: 0.8;
+}
+
+.tech-slider__name {
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+}
+
+@keyframes tech-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
